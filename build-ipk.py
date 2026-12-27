@@ -77,7 +77,13 @@ def add_dir(tar, name):
 
 
 def make_tar_gz(entries):
-    """entries: list of (arcname, bytes|None, mode); None means directory."""
+    """entries: list of (arcname, bytes|None, mode); None means directory.
+
+    The result is a gzip-compressed tar.  The OpenWrt opkg (the deb_extract()
+    based one used by current releases) takes an .ipk as exactly this: a
+    gzipped outer tar holding ./debian-binary, ./data.tar.gz and
+    ./control.tar.gz (the same layout the official openwrt.org packages use).
+    """
     raw = io.BytesIO()
     with tarfile.open(fileobj=raw, mode="w", format=tarfile.GNU_FORMAT) as tar:
         dirs = set()
@@ -101,22 +107,6 @@ def make_tar_gz(entries):
     with gzip.GzipFile(fileobj=packed, mode="wb", compresslevel=9, mtime=0) as gz:
         gz.write(raw.getvalue())
     return packed.getvalue()
-
-
-def ar_entry(name, data):
-    if len(name) % 2:
-        name += " "
-    header = (
-        name.ljust(16).encode()
-        + b"0".ljust(12)
-        + b"0".ljust(6)
-        + b"0".ljust(6)
-        + b"100644".ljust(8)
-        + str(len(data)).encode().ljust(10)
-        + b"`\n"
-    )
-    payload = data + (b"\n" if len(data) % 2 else b"")
-    return header + payload
 
 
 def collect_data_files():
@@ -179,13 +169,18 @@ exit 0
     control_tar = make_tar_gz(control_entries)
     data_tar = make_tar_gz(data_entries)
 
+    # Outer container: gzipped tar (./debian-binary, ./data.tar.gz,
+    # ./control.tar.gz) — the format current OpenWrt opkg accepts.
+    outer_entries = [
+        ("./debian-binary", b"2.0\n", 0o644),
+        ("./data.tar.gz", data_tar, 0o644),
+        ("./control.tar.gz", control_tar, 0o644),
+    ]
+
     os.makedirs(DIST, exist_ok=True)
     out = os.path.join(DIST, "%s_%s_all.ipk" % (PKG_NAME, version))
     with open(out, "wb") as fh:
-        fh.write(b"!<arch>\n")
-        fh.write(ar_entry("debian-binary", b"2.0\n"))
-        fh.write(ar_entry("control.tar.gz", control_tar))
-        fh.write(ar_entry("data.tar.gz", data_tar))
+        fh.write(make_tar_gz(outer_entries))
 
     print("built:", out)
     print("size: %.1f KiB" % (os.path.getsize(out) / 1024.0))

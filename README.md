@@ -44,7 +44,7 @@ the web UI.
    the router:
 
    ```sh
-   scp luci-app-openflux_1.0.1_all.ipk root@192.168.1.1:/tmp/
+   scp luci-app-openflux_1.0.2_all.ipk root@192.168.1.1:/tmp/
    ```
 
 2. Install it (the package is architecture-independent and contains no
@@ -52,7 +52,7 @@ the web UI.
 
    ```sh
    opkg update
-   opkg install /tmp/luci-app-openflux_1.0.1_all.ipk
+   opkg install /tmp/luci-app-openflux_1.0.2_all.ipk
    ```
 
    In LuCI the same is available at **System → Software → Upload Package**.
@@ -221,7 +221,7 @@ Without the OpenWrt SDK (Python 3 only, any OS):
 
 ```sh
 python3 build-ipk.py
-# -> dist/luci-app-openflux_1.0.1_all.ipk
+# -> dist/luci-app-openflux_1.0.2_all.ipk
 ```
 
 With the SDK/feed:
@@ -239,12 +239,12 @@ Bump `VERSION` (and `PKG_RELEASE` if needed) before releasing.
 A tag builds and publishes the package automatically:
 
 ```sh
-git tag v1.0.1
-git push origin v1.0.1
+git tag v1.0.2
+git push origin v1.0.2
 ```
 
 The `build` workflow runs `build-ipk.py` and attaches
-`luci-app-openflux_1.0.1_all.ipk` to the GitHub release, so users can install it
+`luci-app-openflux_1.0.2_all.ipk` to the GitHub release, so users can install it
 straight from the **Releases** page. The same file is also available as a
 workflow artifact. `dist/` and `*.ipk` are ignored by git — only the sources
 are committed.
@@ -368,14 +368,14 @@ LuCI-приложение для запуска клиента [OpenFlux](https:
    скопируйте на роутер:
 
    ```sh
-   scp luci-app-openflux_1.0.1_all.ipk root@192.168.1.1:/tmp/
+   scp luci-app-openflux_1.0.2_all.ipk root@192.168.1.1:/tmp/
    ```
 
 2. Установите (пакет не зависит от архитектуры и не содержит бинарников):
 
    ```sh
    opkg update
-   opkg install /tmp/luci-app-openflux_1.0.1_all.ipk
+   opkg install /tmp/luci-app-openflux_1.0.2_all.ipk
    ```
 
    То же самое в LuCI: **System → Software → Upload Package**.
@@ -549,7 +549,7 @@ health-check, пока вы не переключитесь.
 
 ```sh
 python3 build-ipk.py
-# -> dist/luci-app-openflux_1.0.1_all.ipk
+# -> dist/luci-app-openflux_1.0.2_all.ipk
 ```
 
 С SDK/фидом:
@@ -567,12 +567,12 @@ make package/luci-app-openflux/compile V=s
 Тег собирает и публикует пакет автоматически:
 
 ```sh
-git tag v1.0.1
-git push origin v1.0.1
+git tag v1.0.2
+git push origin v1.0.2
 ```
 
 Workflow `build` запускает `build-ipk.py` и прикрепляет
-`luci-app-openflux_1.0.1_all.ipk` к GitHub-релизу, так что пакет можно
+`luci-app-openflux_1.0.2_all.ipk` к GitHub-релизу, так что пакет можно
 поставить прямо со страницы **Releases**. Тот же файл доступен как артефакт
 workflow. `dist/` и `*.ipk` игнорируются git — в репозитории только
 исходники.
