@@ -7,7 +7,7 @@
 <a id="english"></a>
 ## English
 
-LuCI application for running the [OpenFlux](https://github.com/p1neappleXpress/OpenFlux)
+LuCI application for running the [OpenFlux](https://github.com/OpenFluxTeam/OpenFlux)
 client on OpenWrt. It keeps any number of tunnel profiles in UCI and runs
 **exactly one selected profile**, exposing a local SOCKS5 port that a proxy
 manager (Mihomo/SSClash, sing-box, etc.) can use as a regular upstream proxy.
@@ -66,8 +66,13 @@ the web UI.
 The package does **not** ship the client. It is downloaded separately from the
 upstream OpenFlux releases:
 
-- Releases: <https://github.com/p1neappleXpress/OpenFlux/releases>
-- Latest build: <https://github.com/p1neappleXpress/OpenFlux/releases/latest>
+- Releases: <https://github.com/OpenFluxTeam/OpenFlux/releases>
+- Latest build: <https://github.com/OpenFluxTeam/OpenFlux/releases/latest>
+
+> The project moved to [OpenFluxTeam/OpenFlux](https://github.com/OpenFluxTeam/OpenFlux)
+> (the old `p1neappleXpress/OpenFlux` repository is no longer updated). Tested
+> with client `v0.18.0`; for Session mode the exit nodes must run a matching
+> core (`node-v1.8.1` or newer).
 
 Pick the asset that matches the router's CPU:
 
@@ -91,7 +96,7 @@ On the router (ARM64 example; replace the asset name for other CPUs):
 ```sh
 cd /tmp
 uclient-fetch -O openflux-arm64 \
-  https://github.com/p1neappleXpress/OpenFlux/releases/latest/download/openflux-linux-arm64
+  https://github.com/OpenFluxTeam/OpenFlux/releases/latest/download/openflux-linux-arm64
 ```
 
 If `uclient-fetch` is not installed, install it or use `wget`:
@@ -113,7 +118,7 @@ Optionally verify the checksum against the release's `SHA256SUMS.txt`:
 ```sh
 cd /tmp
 uclient-fetch -O SHA256SUMS.txt \
-  https://github.com/p1neappleXpress/OpenFlux/releases/latest/download/SHA256SUMS.txt
+  https://github.com/OpenFluxTeam/OpenFlux/releases/latest/download/SHA256SUMS.txt
 sha256sum openflux-arm64
 grep openflux-linux-arm64 SHA256SUMS.txt
 ```
@@ -323,7 +328,7 @@ MIT — see [LICENSE](LICENSE).
 
 **Languages:** [English](#english) · **Русский**
 
-LuCI-приложение для запуска клиента [OpenFlux](https://github.com/p1neappleXpress/OpenFlux)
+LuCI-приложение для запуска клиента [OpenFlux](https://github.com/OpenFluxTeam/OpenFlux)
 на OpenWrt. Хранит любое число профилей туннеля в UCI и запускает
 **ровно один выбранный профиль**, открывая локальный SOCKS5-порт, который
 менеджер прокси (Mihomo/SSClash, sing-box и т. п.) использует как обычный
@@ -386,8 +391,13 @@ LuCI-приложение для запуска клиента [OpenFlux](https:
 Пакет **не содержит** клиент. Он скачивается отдельно из upstream-релизов
 OpenFlux:
 
-- Релизы: <https://github.com/p1neappleXpress/OpenFlux/releases>
-- Последняя сборка: <https://github.com/p1neappleXpress/OpenFlux/releases/latest>
+- Релизы: <https://github.com/OpenFluxTeam/OpenFlux/releases>
+- Последняя сборка: <https://github.com/OpenFluxTeam/OpenFlux/releases/latest>
+
+> Проект переехал в [OpenFluxTeam/OpenFlux](https://github.com/OpenFluxTeam/OpenFlux)
+> (старый репозиторий `p1neappleXpress/OpenFlux` больше не обновляется).
+> Проверено с клиентом `v0.18.0`; для режима Session выходные ноды должны
+> работать на соответствующем ядре (`node-v1.8.1` или новее).
 
 Выберите ассет под процессор роутера:
 
@@ -411,7 +421,7 @@ opkg print-architecture | awk 'END { print $2 }'
 ```sh
 cd /tmp
 uclient-fetch -O openflux-arm64 \
-  https://github.com/p1neappleXpress/OpenFlux/releases/latest/download/openflux-linux-arm64
+  https://github.com/OpenFluxTeam/OpenFlux/releases/latest/download/openflux-linux-arm64
 ```
 
 Если `uclient-fetch` нет, поставьте его или используйте `wget`:
@@ -433,7 +443,7 @@ scp openflux-linux-arm64 root@192.168.1.1:/tmp/openflux-arm64
 ```sh
 cd /tmp
 uclient-fetch -O SHA256SUMS.txt \
-  https://github.com/p1neappleXpress/OpenFlux/releases/latest/download/SHA256SUMS.txt
+  https://github.com/OpenFluxTeam/OpenFlux/releases/latest/download/SHA256SUMS.txt
 sha256sum openflux-arm64
 grep openflux-linux-arm64 SHA256SUMS.txt
 ```
